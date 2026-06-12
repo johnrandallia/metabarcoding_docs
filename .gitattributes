@@ -1,0 +1,18 @@
+# Normalise line endings. Shell/R/Python scripts MUST stay LF or they break
+# when checked out on Windows and run under WSL/Linux.
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.bash text eol=lf
+*.R    text eol=lf
+*.py   text eol=lf
+*.toml text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf
+
+# Binary assets — never touch
+*.png  binary
+*.jpg  binary
+*.gz   binary
+*.ico  binary

@@ -1,0 +1,47 @@
+/* ------------------------------------------------------------------ *
+ * Custom styling on top of Material for MkDocs
+ * ------------------------------------------------------------------ */
+
+:root {
+  --md-primary-fg-color:        #00897b;
+  --md-primary-fg-color--light: #4ebaaa;
+  --md-primary-fg-color--dark:  #005b4f;
+}
+
+/* Slightly roomier content for long technical pages */
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+/* Make tables breathe */
+.md-typeset table:not([class]) {
+  font-size: 0.72rem;
+}
+
+/* Pipeline "step" pill used at the top of each step page */
+.step-pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+/* "Choose your tool" cards row reuse Material grid cards; just tighten */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 0.4rem;
+}
+
+/* Tool-choice callout */
+.tool-choice {
+  border-left: 4px solid var(--md-accent-fg-color);
+}
+
+/* Keyboard-style inline file paths */
+.md-typeset kbd {
+  font-size: 0.72rem;
+}

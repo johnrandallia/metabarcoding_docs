@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # Fail the build on any broken link / reference (mkdocs --strict)
+  docs-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          environments: docs
+          cache: true
+      - name: Strict docs build
+        run: pixi run -e docs docs-build
+
+  # End-to-end pipeline smoke test on the bundled synthetic data
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          environments: unoise   # core tools only (no R) — fast to install
+          cache: true
+      - name: Run smoke test
+        run: pixi run -e unoise test

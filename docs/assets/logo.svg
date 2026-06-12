@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- stylised DNA double helix -->
+  <g stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+    <path d="M16 6 C32 16, 16 32, 32 42" />
+    <path d="M32 6 C16 16, 32 32, 16 42" />
+    <line x1="18.5" y1="12" x2="29.5" y2="12" />
+    <line x1="21" y1="19" x2="27" y2="19" />
+    <line x1="21" y1="29" x2="27" y2="29" />
+    <line x1="18.5" y1="36" x2="29.5" y2="36" />
+  </g>
+</svg>

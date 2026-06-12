@@ -1,0 +1,156 @@
+site_name: Metabarcoding Pipeline Docs
+site_description: A modular, user-friendly metabarcoding pipeline — from raw reads to ASVs and OTUs.
+site_author: johnrandallia
+site_url: https://johnrandallia.github.io/metabarcoding_docs/
+repo_url: https://github.com/johnrandallia/metabarcoding_docs
+repo_name: johnrandallia/metabarcoding_docs
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 johnrandallia — released under the MIT License
+
+# ---------------------------------------------------------------------------
+# Theme
+# ---------------------------------------------------------------------------
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+
+# ---------------------------------------------------------------------------
+# Plugins
+# ---------------------------------------------------------------------------
+plugins:
+  - search
+  - glightbox
+
+# ---------------------------------------------------------------------------
+# Markdown extensions
+# ---------------------------------------------------------------------------
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.snippets:
+      base_path:
+        - .
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+# ---------------------------------------------------------------------------
+# Extra CSS / JS
+# ---------------------------------------------------------------------------
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/johnrandallia/metabarcoding_docs
+  generator: false
+
+# ---------------------------------------------------------------------------
+# Navigation
+# ---------------------------------------------------------------------------
+nav:
+  - Home: index.md
+  - Getting started:
+      - getting-started/index.md
+      - Installation (pixi): getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+      - Core concepts: getting-started/core-concepts.md
+  - Pipeline:
+      - pipeline/overview.md
+      - "1 · Raw data": pipeline/raw-data.md
+      - "2 · Primer removal": pipeline/primer-removal.md
+      - "3 · Quality filtering": pipeline/quality-filtering.md
+      - "4 · Read merging": pipeline/read-merging.md
+      - "5 · Denoising":
+          - pipeline/denoising/index.md
+          - DADA2: pipeline/denoising/dada2.md
+          - UNOISE3: pipeline/denoising/unoise3.md
+      - "6 · Chimera filtering": pipeline/chimera-filtering.md
+      - "7 · Clustering (OTUs)": pipeline/clustering.md
+      - "8 · Curation":
+          - pipeline/curation/index.md
+          - MUMU (LULU): pipeline/curation/mumu.md
+          - metaMATE (COI): pipeline/curation/metamate.md
+      - "9 · Taxonomy": pipeline/taxonomy.md
+  - Outputs:
+      - outputs/file-formats.md
+      - outputs/directory-structure.md
+  - Testing:
+      - testing/test-data.md
+  - Reference:
+      - reference/parameters.md
+      - reference/glossary.md
+      - reference/faq.md
